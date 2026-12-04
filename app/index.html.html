@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis Limpiezas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#eef7f8;--card:#fff;--ink:#12303a;--mut:#58727b;--pri:#0e7490;--pri-ink:#fff;--sun:#fde68a;--sun-ink:#5b4300;--ok:#15803d;--bad:#b91c1c;--line:#cfe3e7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1f;--card:#14272e;--ink:#e6f3f5;--mut:#93b0b8;--pri:#38bdf8;--pri-ink:#04222e;--sun:#5b4300;--sun-ink:#fde68a;--ok:#4ade80;--bad:#f87171;--line:#27424b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a1f;--card:#14272e;--ink:#e6f3f5;--mut:#93b0b8;--pri:#38bdf8;--pri-ink:#04222e;--sun:#5b4300;--sun-ink:#fde68a;--ok:#4ade80;--bad:#f87171;--line:#27424b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:28px;font-weight:800;margin:6px 0 14px}
+h2{font-size:22px;font-weight:800;margin:0 0 6px}
+h3{font-size:16px;font-weight:700;color:var(--mut);text-transform:capitalize;margin:20px 0 8px}
+h4{font-size:16px;margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.card.dn{opacity:.72}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row b{font-weight:800}
+.val{font-weight:800;color:var(--pri);white-space:nowrap}
+.mut{color:var(--mut);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{font:inherit;font-weight:700;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.b:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nb:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.b.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.b.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.b.big{width:100%;margin-top:8px;min-height:54px;font-size:18px}
+.b.bad{color:var(--bad);border-color:var(--bad)}
+.seg{display:flex;gap:8px;margin-bottom:6px}.seg .b{flex:1}.seg .b.on{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.today{background:var(--sun);color:var(--sun-ink);border-radius:18px;padding:14px 16px;margin:10px 0;font-weight:800;font-size:18px}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:20px;text-align:center;color:var(--mut)}
+label{display:block;margin-top:12px;font-size:15px;font-weight:700;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;font-weight:600;min-height:48px;padding:8px 12px;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero{background:var(--pri);color:var(--pri-ink);border-radius:22px;padding:18px;margin-bottom:10px}
+.hero .big{font-size:40px;font-weight:800;line-height:1.1}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ok)}
+.stat b{display:block;font-size:22px;font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px;margin-bottom:10px}
+summary{font-weight:800;font-size:18px;min-height:52px;display:flex;align-items:center;cursor:pointer}
+details[open]{padding-bottom:14px}
+.chk{display:flex;align-items:center;gap:12px;margin:0;padding:8px 0;font-size:17px;color:var(--ink);font-weight:600}
+.chk input{width:26px;height:26px;min-height:0;margin:0;flex:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nb{font:inherit;font-weight:700;font-size:13px;background:none;border:0;color:var(--mut);min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.nb span{font-size:24px;line-height:1}.nb.on{color:var(--pri)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
+#modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.note{font-size:14px;color:var(--mut);margin-top:6px}
+body:not(.in) nav{display:none}
+.login{max-width:420px;margin:8vh auto 0}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin-top:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;max-width:608px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.on{opacity:1}
+.nb{position:relative}
+.nb[data-n]:not([data-n="0"])::after{content:attr(data-n);position:absolute;top:6px;left:calc(50% + 8px);background:var(--bad);color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 5px;font-size:12px;font-weight:800;display:grid;place-items:center}
+.card.req{border:2px solid var(--pri)}
+</style>
+</head>
+<body>
+<main><div id="view"></div></main>
+<nav>
+<button class="nb" data-a="tab" data-t="agenda"><span>📅</span>Agenda</button>
+<button class="nb" data-a="tab" data-t="clientes"><span>👥</span>Clientes</button>
+<button class="nb" data-a="tab" data-t="dinero"><span>💰</span>Dinero</button>
+<button class="nb" data-a="tab" data-t="mas"><span>🧰</span>Herramientas</button>
+</nav>
+<div id="modal" data-a="close"></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL='https://jzxcmessfgotutojatbr.supabase.co',SB_KEY='sb_publishable_dc4kQcXlLrZInRAe75bTQw_xmw5c92G';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s);
+let S={clients:[],jobs:[],reqs:[]},P={goal:0,rate:12,check:{}},who=null;
+try{Object.assign(P,JSON.parse(localStorage.getItem('faxina-prefs')||'{}'))}catch(e){}
+const saveP=()=>{try{localStorage.setItem('faxina-prefs',JSON.stringify(P))}catch(e){}};
+const money=n=>(+n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cl=id=>S.clients.find(c=>c.id===id);
+const first=n=>String(n||'').trim().split(' ')[0];
+const sum=a=>a.reduce((s,j)=>s+(+j.value||0),0);
+const dm=s=>s.slice(8)+'/'+s.slice(5,7);
+const wa=(ph,txt)=>{let d=String(ph||'').replace(/\D/g,'').replace(/^00/,'');if(d&&d.length<=9)d='34'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(txt)};
+const dayLabel=s=>{if(s===today())return 'Hoy';const t=new Date();t.setDate(t.getDate()+1);if(s===iso(t))return 'Mañana';return new Date(s+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})};
+const when=s=>{const l=dayLabel(s);return l==='Hoy'?'hoy':l==='Mañana'?'mañana':'el día '+dm(s)};
+const mj=r=>({id:r.id,cid:r.client_id,date:r.date,time:r.time||'08:00',value:+r.value||0,notes:r.notes||'',done:!!r.done,paid:!!r.paid});
+const mc=r=>({id:r.id,name:r.name,phone:r.phone||'',addr:r.addr||'',price:+r.price||0,notes:r.notes||''});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4000)}
+const fail=e=>{toast('No se pudo guardar. Revisa la conexión e inténtalo de nuevo.');console.error(e)};
+let tab='agenda',agView='next',month=today().slice(0,7);
+
+/* ---------- sesión y datos ---------- */
+function showLogin(msg){
+  document.body.classList.remove('in');
+  $('#view').innerHTML=`<div class="login"><h1>Mis Limpiezas</h1><p class="mut">Entra con tu correo y tu contraseña.</p>
+  <label>Correo<input id="l_mail" type="email" inputmode="email" autocomplete="username"></label>
+  <label>Contraseña<input id="l_pass" type="password" autocomplete="current-password"></label>
+  <div class="err" id="l_err">${msg||''}</div><button class="b pri big" data-a="login">Entrar</button></div>`;
+}
+async function doLogin(){
+  const {error}=await sb.auth.signInWithPassword({email:$('#l_mail').value.trim(),password:$('#l_pass').value});
+  if(error)$('#l_err').textContent='Correo o contraseña incorrectos.';
+}
+async function load(){
+  $('#view').innerHTML='<div class="empty">Cargando…</div>';
+  const [c,j,r]=await Promise.all([sb.from('clients').select('*'),sb.from('jobs').select('*'),sb.from('requests').select('*').eq('status','new').order('created_at')]);
+  if(c.error||j.error){$('#view').innerHTML='<div class="empty">No se pudieron cargar los datos.<br><button class="b" data-a="retry" style="margin-top:12px">Reintentar</button></div>';return}
+  S.clients=c.data.map(mc);S.jobs=j.data.map(mj);S.reqs=r.error?[]:r.data;render();
+  if(r.error){console.error(r.error);toast('No se pudieron cargar los pedidos nuevos: '+(r.error.code||r.error.message))}
+}
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(session){if(who!==session.user.id){who=session.user.id;document.body.classList.add('in');setTimeout(load,0)}}
+  else{who=null;S={clients:[],jobs:[],reqs:[]};showLogin()}
+});
+
+/* ---------- vistas ---------- */
+function render(){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('.nb[data-t="agenda"]').dataset.n=S.reqs.length;
+  $('#view').innerHTML=({agenda:vAgenda,clientes:vClients,dinero:vMoney,mas:vTools})[tab]();
+  if(tab==='mas')calcQuote();
+}
+
+function vAgenda(){
+  const t=today(),next=agView==='next';
+  const js=S.jobs.filter(j=>next?j.date>=t:j.date<t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)*(next?1:-1));
+  let h='<h1>Mis limpiezas</h1>'+(next?vReqs():'');
+  const td=S.jobs.filter(j=>j.date===t);
+  if(next&&td.length)h+=`<div class="today">Hoy: ${td.length} ${td.length>1?'limpiezas':'limpieza'}, ${money(sum(td))} por cobrar</div>`;
+  h+=`<div class="seg"><button class="b ${next?'on':''}" data-a="agv" data-v="next">Próximas</button><button class="b ${next?'':'on'}" data-a="agv" data-v="past">Anteriores</button></div>`;
+  if(!js.length)h+=`<div class="empty" style="margin-top:12px">${next?'No hay limpiezas apuntadas.<br>Añade un cliente en la pestaña Clientes y luego pulsa Nueva limpieza.':'Todavía no hay nada aquí.'}</div>`;
+  let last='';
+  js.forEach(j=>{
+    if(j.date!==last){h+=`<h3>${dayLabel(j.date)}</h3>`;last=j.date}
+    const c=cl(j.cid)||{name:'Cliente borrado'};
+    const msg=`Hola ${first(c.name)}, ¿qué tal? Te recuerdo nuestra limpieza ${when(j.date)} a las ${j.time}. Si surge algún imprevisto, avísame 😊`;
+    h+=`<div class="card ${j.done?'dn':''}"><div class="row"><b>${E(j.time)} ${E(c.name)}</b><span class="val">${money(j.value)}</span></div>
+    ${c.addr?`<div class="mut">📍 ${E(c.addr)}</div>`:''}${j.notes?`<div class="mut">📝 ${E(j.notes)}</div>`:''}${c.notes?`<div class="mut">🔑 ${E(c.notes)}</div>`:''}
+    <div class="btns"><button class="b ${j.done?'on':''}" data-a="done" data-id="${j.id}">${j.done?'✔ Hecha':'Marcar hecha'}</button>
+    <button class="b ${j.paid?'on':''}" data-a="paid" data-id="${j.id}">${j.paid?'✔ Pagada':'Marcar pagada'}</button>
+    ${c.phone?`<a class="b" target="_blank" rel="noopener" href="${wa(c.phone,msg)}">Recordar por WhatsApp</a>`:''}
+    ${c.addr?`<a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.addr)}">Ver en el mapa</a>`:''}
+    <button class="b" data-a="editjob" data-id="${j.id}">Editar</button></div></div>`;
+  });
+  return h+`<button class="b pri big" data-a="newjob">+ Nueva limpieza</button>`;
+}
+
+function vClients(){
+  let h='<h1>Mis clientes</h1>';
+  if(!S.clients.length)h+='<div class="empty">Añade tu primer cliente para poder apuntar limpiezas.</div>';
+  S.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(c=>{
+    h+=`<div class="card"><div class="row"><b>${E(c.name)}</b><span class="val">${money(c.price)}</span></div>
+    ${c.addr?`<div class="mut">📍 ${E(c.addr)}</div>`:''}${c.notes?`<div class="mut">🔑 ${E(c.notes)}</div>`:''}
+    <div class="btns"><button class="b pri" data-a="newjob" data-id="${c.id}">Apuntar limpieza</button>
+    ${c.phone?`<a class="b" href="tel:${E(c.phone.replace(/[^\d+]/g,''))}">Llamar</a><a class="b" target="_blank" rel="noopener" href="${wa(c.phone,'Hola '+first(c.name)+', ¿qué tal?')}">WhatsApp</a>`:''}
+    <button class="b" data-a="editcl" data-id="${c.id}">Editar</button></div></div>`;
+  });
+  return h+'<button class="b pri big" data-a="newcl">+ Nuevo cliente</button>';
+}
+
+function vMoney(){
+  const t=today(),mjs=S.jobs.filter(j=>j.date.startsWith(month));
+  const earned=sum(mjs.filter(j=>j.paid)),fut=sum(mjs.filter(j=>!j.paid&&j.date>t));
+  const pend=S.jobs.filter(j=>!j.paid&&j.date<=t).sort((a,b)=>a.date.localeCompare(b.date));
+  const cnt=mjs.filter(j=>j.done||j.paid).length,goal=+P.goal||0,pct=goal?Math.min(100,Math.round(earned/goal*100)):0;
+  let h=`<h1>Mi dinero</h1><label style="margin-top:0">Mes<input type="month" id="mon" value="${month}"></label>
+  <div class="hero" style="margin-top:12px">Cobrado este mes<div class="big">${money(earned)}</div>
+  ${goal?`<div class="bar"><i style="width:${pct}%"></i></div><div style="margin-top:6px;font-weight:700">${pct}% de la meta de ${money(goal)}</div>`:''}</div>
+  <div class="grid"><div class="card stat">Falta por cobrar<b>${money(sum(pend))}</b></div><div class="card stat">Ya programado<b>${money(fut)}</b></div>
+  <div class="card stat">Limpiezas hechas<b>${cnt}</b></div><div class="card"><label style="margin:0">Meta del mes (€)<input type="number" inputmode="decimal" id="goal" value="${goal||''}" placeholder="Ej.: 1200"></label></div></div>`;
+  if(pend.length){h+='<h3>Para cobrar</h3>';pend.forEach(j=>{const c=cl(j.cid)||{name:'Cliente borrado'};
+    const msg=`Hola ${first(c.name)}, ¿qué tal? Te escribo para recordarte el pago de la limpieza del día ${dm(j.date)}, por un importe de ${money(j.value)}. Si ya lo has hecho, ignora este mensaje. ¡Gracias! 🙏`;
+    h+=`<div class="card"><div class="row"><b>${E(c.name)}</b><span class="val">${money(j.value)}</span></div><div class="mut">Limpieza del día ${dm(j.date)}</div>
+    <div class="btns"><button class="b on" data-a="paid" data-id="${j.id}">Ya cobré</button>${c.phone?`<a class="b" target="_blank" rel="noopener" href="${wa(c.phone,msg)}">Cobrar por WhatsApp</a>`:''}</div></div>`})}
+  const by={};mjs.filter(j=>j.paid).forEach(j=>{by[j.cid]=(by[j.cid]||0)+(+j.value||0)});
+  const ks=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+  if(ks.length){h+='<h3>Cuánto ha dejado cada cliente</h3>';ks.forEach(k=>{h+=`<div class="card row"><b>${E((cl(k)||{name:'Cliente borrado'}).name)}</b><span class="val">${money(by[k])}</span></div>`})}
+  return h;
+}
+
+const ROOMS={'Cocina':['Fregadero y encimera','Fogones y campana','Nevera por fuera','Microondas','Armarios por fuera','Basura','Suelo'],
+'Baño':['Inodoro','Mampara y azulejos','Lavabo y espejo','Basura','Suelo'],
+'Dormitorios':['Polvo en los muebles','Espejos','Cama hecha','Aspirar o barrer','Suelo'],
+'Salón':['Polvo en los muebles','Sofá','Cristales y ventanas','Aspirar o barrer','Suelo'],
+'Antes de irme':['Ventanas cerradas','Luces apagadas','Material recogido','Llave dejada como acordado']};
+const TPL=[['m1','Confirmar la limpieza','¡Hola! Te escribo para confirmar nuestra limpieza de mañana. ¿Está todo bien por tu parte? 😊'],
+['m2','Cobrar con delicadeza','Hola, ¿qué tal? Te escribo para recordarte el pago de la limpieza. Si ya lo has hecho, ignora este mensaje. ¡Gracias! 🙏'],
+['m3','Pedir una recomendación','¡Hola! Muchas gracias por tu confianza. Si conoces a alguien que necesite limpieza, me encantaría que me recomendaras. 💛']];
+
+function vTools(){
+  const r=P.rate||12;
+  let h=`<h1>Herramientas</h1>
+  <details open><summary>🧮 Cuánto cobrar</summary>
+  <div class="grid"><label>Dormitorios<input type="number" inputmode="numeric" id="q_q" value="2" min="0"></label><label>Baños<input type="number" inputmode="numeric" id="q_b" value="1" min="0"></label>
+  <label>Salón, cocina y otras zonas<input type="number" inputmode="numeric" id="q_s" value="2" min="0"></label>
+  <label>Tipo de limpieza<select id="q_t"><option value="1">Mantenimiento (casa al día)</option><option value="1.5">Completa</option><option value="2">A fondo (muy sucia)</option></select></label>
+  <label>Precio de tu hora (€)<input type="number" inputmode="decimal" id="q_r" value="${r}"></label><label>Desplazamiento (€)<input type="number" inputmode="decimal" id="q_tr" value="0"></label></div>
+  <div class="today" id="q_res" style="margin-top:14px"></div><label>Mensaje para el cliente (puedes editarlo)<textarea id="qmsg"></textarea></label>
+  <div class="btns"><button class="b" data-a="copy" data-t="qmsg">Copiar</button><button class="b pri" data-a="sendq">Enviar por WhatsApp</button></div>
+  <div class="note">Es una estimación: ajusta el precio de tu hora hasta que te parezca justo.</div></details>
+  <details><summary>✅ Lista de limpieza</summary>`;
+  Object.keys(ROOMS).forEach(k=>{h+=`<h4>${k}</h4>`;ROOMS[k].forEach(i=>{const key=k+'|'+i;h+=`<label class="chk"><input type="checkbox" data-a="chk" data-k="${E(key)}" ${P.check[key]?'checked':''}>${i}</label>`})});
+  h+=`<button class="b big" data-a="chkreset">Vaciar lista para la próxima casa</button></details>
+  <details><summary>💬 Mensajes listos</summary>`;
+  TPL.forEach(m=>{h+=`<label>${m[1]}<textarea id="${m[0]}">${m[2]}</textarea></label><div class="btns"><button class="b" data-a="copy" data-t="${m[0]}">Copiar</button></div>`});
+  h+=`</details><details><summary>👤 Mi cuenta</summary><div class="note">Tus clientes y limpiezas se guardan en la nube, así que no se pierden si cambias de móvil.</div>
+  <button class="b big" data-a="logout">Cerrar sesión</button></details>`;
+  return h;
+}
+
+function calcQuote(){
+  const g=id=>+$('#'+id).value||0;
+  const q=g('q_q'),b=g('q_b'),s=g('q_s'),t=g('q_t'),r=g('q_r'),tr=g('q_tr');
+  const hrs=Math.ceil((q*.75+b+s*1.25)*t*2)/2,price=Math.round((hrs*r+tr)/5)*5;
+  $('#q_res').innerHTML=`Unas ${hrs} h de trabajo. Precio sugerido: ${money(price)}`;
+  $('#qmsg').value=`¡Hola! Para la limpieza de ${q} dormitorio(s), ${b} baño(s) y ${s} zona(s) (salón, cocina y otras), el precio es ${money(price)}, con un tiempo estimado de ${hrs} h. ¿Te reservo un día? 😊`;
+  P.rate=r;saveP();
+}
+
+/* ---------- formularios y guardado ---------- */
+function modal(h){$('#modal').innerHTML=`<div class="sheet">${h}</div>`;$('#modal').classList.add('open')}
+function closeM(){$('#modal').classList.remove('open');$('#modal').innerHTML=''}
+
+function jobForm(id,cid){
+  if(!S.clients.length){tab='clientes';render();clientForm();return}
+  const old=S.jobs.find(x=>x.id===id),c0=cl(cid)||S.clients[0];
+  const j=old||{date:today(),time:'08:00',value:c0.price,cid:c0.id,notes:''};
+  modal(`<h2>${old?'Editar limpieza':'Nueva limpieza'}</h2>
+  <label>Cliente<select id="f_cid">${S.clients.map(c=>`<option value="${c.id}" ${c.id===j.cid?'selected':''}>${E(c.name)}</option>`).join('')}</select></label>
+  <div class="grid"><label>Día<input type="date" id="f_date" value="${j.date}"></label><label>Hora<input type="time" id="f_time" value="${j.time}"></label></div>
+  <label>Importe (€)<input type="number" inputmode="decimal" id="f_val" value="${j.value||''}"></label>
+  <label>Observaciones<input id="f_notes" value="${E(j.notes)}" placeholder="Ej.: limpiar el interior del horno"></label>
+  ${old?'':`<label>Repetir<select id="f_rep"><option value="0">Solo esta vez</option><option value="7">Cada semana (8 veces)</option><option value="14">Cada 15 días (4 veces)</option></select></label>`}
+  <div class="btns"><button class="b pri" data-a="savejob" data-id="${id||''}">Guardar</button><button class="b" data-a="close" data-self="1">Cancelar</button>${old?`<button class="b bad" data-a="deljob" data-id="${id}">Borrar</button>`:''}</div>`);
+}
+async function saveJob(id){
+  const v=k=>$('#f_'+k).value,row={client_id:v('cid'),date:v('date'),time:v('time')||'08:00',value:+v('val')||0,notes:v('notes')};
+  if(!row.date)return;
+  if(id){
+    const {data,error}=await sb.from('jobs').update(row).eq('id',id).select().single();
+    if(error)return fail(error);
+    Object.assign(S.jobs.find(x=>x.id===id),mj(data));
+  }else{
+    const r=+v('rep')||0,n=r===7?8:r===14?4:1,rows=[];
+    for(let i=0;i<n;i++){const dt=new Date(row.date+'T12:00:00');dt.setDate(dt.getDate()+i*r);rows.push(Object.assign({},row,{date:iso(dt)}))}
+    const {data,error}=await sb.from('jobs').insert(rows).select();
+    if(error)return fail(error);
+    S.jobs.push(...data.map(mj));
+  }
+  closeM();render();
+}
+async function toggle(id,k){
+  const j=S.jobs.find(x=>x.id===id),patch={[k]:!j[k]};
+  if(k==='paid'&&patch.paid)patch.done=true;
+  const {error}=await sb.from('jobs').update(patch).eq('id',id);
+  if(error)return fail(error);
+  Object.assign(j,patch);render();
+}
+async function delJob(id){
+  const {error}=await sb.from('jobs').delete().eq('id',id);
+  if(error)return fail(error);
+  S.jobs=S.jobs.filter(x=>x.id!==id);closeM();render();
+}
+function clientForm(id){
+  const c=cl(id)||{name:'',phone:'',addr:'',price:'',notes:''};
+  modal(`<h2>${id?'Editar cliente':'Nuevo cliente'}</h2>
+  <label>Nombre<input id="c_name" value="${E(c.name)}"></label>
+  <label>Teléfono / WhatsApp<input id="c_phone" type="tel" inputmode="tel" value="${E(c.phone)}" placeholder="612 345 678"></label>
+  <label>Dirección<input id="c_addr" value="${E(c.addr)}"></label>
+  <label>Precio acordado (€)<input id="c_price" type="number" inputmode="decimal" value="${c.price||''}"></label>
+  <label>Notas (llave, mascotas, productos)<textarea id="c_notes">${E(c.notes)}</textarea></label>
+  <div class="btns"><button class="b pri" data-a="savecl" data-id="${id||''}">Guardar</button><button class="b" data-a="close" data-self="1">Cancelar</button>${id?`<button class="b bad" data-a="delcl" data-id="${id}">Borrar</button>`:''}</div>`);
+}
+async function saveClient(id){
+  const v=k=>$('#c_'+k).value.trim(),d={name:v('name'),phone:v('phone'),addr:v('addr'),price:+v('price')||0,notes:v('notes')};
+  if(!d.name){$('#c_name').focus();return}
+  if(id){
+    const {data,error}=await sb.from('clients').update(d).eq('id',id).select().single();
+    if(error)return fail(error);
+    Object.assign(cl(id),mc(data));
+  }else{
+    const {data,error}=await sb.from('clients').insert(d).select().single();
+    if(error)return fail(error);
+    S.clients.push(mc(data));
+  }
+  closeM();render();
+}
+async function delClient(id){
+  const {error}=await sb.from('clients').delete().eq('id',id);
+  if(error)return fail(error);
+  S.clients=S.clients.filter(x=>x.id!==id);S.jobs=S.jobs.filter(x=>x.cid!==id);closeM();render();
+}
+const FREQ={once:'solo esta vez',weekly:'cada semana',biweekly:'cada 15 días',monthly:'una vez al mes'};
+const digits=s=>String(s||'').replace(/\D/g,'').replace(/^34(?=\d{9}$)/,'');
+function vReqs(){
+  if(!S.reqs.length)return '';
+  let h=`<h3 style="margin-top:6px">Pedidos nuevos (${S.reqs.length})</h3>`;
+  S.reqs.forEach(r=>{
+    const msg=`Hola ${first(r.name)}, he recibido tu pedido de limpieza para el ${dm(r.date)}. Te escribo para confirmar los detalles 😊`;
+    h+=`<div class="card req"><div class="row"><b>${E(r.name)}</b><span class="mut">${dm(r.date)}, ${E(r.period||'')}</span></div>
+    <div class="mut">📍 ${E(r.addr)}</div>
+    <div class="mut">🧹 ${E(r.kind||'')}: ${r.bedrooms||0} dorm., ${r.bathrooms||0} baños, ${r.areas||0} zonas</div>
+    <div class="mut">🔁 ${E(FREQ[r.freq]||'solo esta vez')}</div>${r.notes?`<div class="mut">📝 ${E(r.notes)}</div>`:''}
+    <div class="btns"><button class="b pri" data-a="acc" data-id="${r.id}">Aceptar</button>
+    <a class="b" target="_blank" rel="noopener" href="${wa(r.phone,msg)}">Responder por WhatsApp</a>
+    <button class="b bad" data-a="rej" data-id="${r.id}">Descartar</button></div></div>`;
+  });
+  return h+'<h3>Agenda</h3>';
+}
+function acceptForm(id){
+  const r=S.reqs.find(x=>x.id===id),c=S.clients.find(x=>digits(x.phone)===digits(r.phone));
+  const time=r.period==='por la tarde'?'16:00':'09:00',rep=r.freq==='weekly'?'7':r.freq==='biweekly'?'14':'0';
+  modal(`<h2>Aceptar pedido de ${E(r.name)}</h2>
+  <div class="grid"><label>Día<input type="date" id="a_date" value="${r.date}"></label><label>Hora<input type="time" id="a_time" value="${time}"></label></div>
+  <label>Importe (€)<input type="number" inputmode="decimal" id="a_val" value="${c&&c.price?c.price:''}"></label>
+  <label>Repetir<select id="a_rep"><option value="0" ${rep==='0'?'selected':''}>Solo esta vez</option><option value="7" ${rep==='7'?'selected':''}>Cada semana (8 veces)</option><option value="14" ${rep==='14'?'selected':''}>Cada 15 días (4 veces)</option></select></label>
+  <div class="note">${c?'Ya es cliente: se usará su ficha.':'Se creará un cliente nuevo con estos datos.'}</div>
+  <div class="btns"><button class="b pri" data-a="doacc" data-id="${id}">Aceptar y apuntar</button><button class="b" data-a="close" data-self="1">Cancelar</button></div>`);
+}
+async function doAccept(id){
+  const r=S.reqs.find(x=>x.id===id),v=k=>$('#a_'+k).value;
+  const date=v('date'),time=v('time')||'09:00',val=+v('val')||0,rp=+v('rep')||0;
+  if(!date)return;
+  let c=S.clients.find(x=>digits(x.phone)===digits(r.phone));
+  if(!c){
+    const {data,error}=await sb.from('clients').insert({name:r.name,phone:r.phone,addr:r.addr,price:val,notes:''}).select().single();
+    if(error)return fail(error);
+    c=mc(data);S.clients.push(c);
+  }
+  const n=rp===7?8:rp===14?4:1,rows=[];
+  const note=`${r.kind||''}: ${r.bedrooms||0} dorm., ${r.bathrooms||0} baños, ${r.areas||0} zonas${r.notes?'. '+r.notes:''}`;
+  for(let i=0;i<n;i++){const dt=new Date(date+'T12:00:00');dt.setDate(dt.getDate()+i*rp);rows.push({client_id:c.id,date:iso(dt),time,value:val,notes:note})}
+  const ins=await sb.from('jobs').insert(rows).select();
+  if(ins.error)return fail(ins.error);
+  S.jobs.push(...ins.data.map(mj));
+  const up=await sb.from('requests').update({status:'accepted'}).eq('id',id);
+  if(up.error)fail(up.error);
+  S.reqs=S.reqs.filter(x=>x.id!==id);
+  const msg=`Hola ${first(r.name)}, tu limpieza queda confirmada para ${when(date)} a las ${time}. El precio es ${money(val)}. ¡Gracias por confiar en mí! 🙏`;
+  modal(`<h2>¡Apuntada!</h2><p>La limpieza ya está en tu agenda. ¿Quieres confirmársela al cliente?</p>
+  <div class="btns"><a class="b pri" target="_blank" rel="noopener" href="${wa(r.phone,msg)}">Confirmar por WhatsApp</a><button class="b" data-a="close" data-self="1">Ahora no</button></div>`);
+  render();
+}
+async function rejectReq(id){
+  const {error}=await sb.from('requests').update({status:'rejected'}).eq('id',id);
+  if(error)return fail(error);
+  S.reqs=S.reqs.filter(x=>x.id!==id);render();
+}
+async function reloadReqs(){
+  const r=await sb.from('requests').select('*').eq('status','new').order('created_at');
+  if(r.error)return;
+  const k=a=>a.map(x=>x.id).join();
+  if(k(r.data)===k(S.reqs))return;
+  S.reqs=r.data;
+  if(tab==='agenda')render();else $('.nb[data-t="agenda"]').dataset.n=S.reqs.length;
+}
+function two(el,fn){
+  if(el.dataset.arm){fn();return}
+  const l=el.textContent;el.dataset.arm='1';el.textContent='Pulsa otra vez para confirmar';
+  setTimeout(()=>{el.dataset.arm='';el.textContent=l},3000);
+}
+async function copyFrom(el){
+  const ta=$('#'+el.dataset.t);
+  try{await navigator.clipboard.writeText(ta.value);el.textContent='¡Copiado!'}catch(e){ta.focus();ta.select();el.textContent='Seleccionado, copia'}
+  setTimeout(()=>{el.textContent='Copiar'},2000);
+}
+const busy=(el,p)=>{el.disabled=true;p.finally(()=>{el.disabled=false})};
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id;
+  if(a==='tab'){tab=el.dataset.t;render();window.scrollTo(0,0)}
+  else if(a==='agv'){agView=el.dataset.v;render()}
+  else if(a==='newjob')jobForm(null,id)
+  else if(a==='editjob')jobForm(id)
+  else if(a==='done'||a==='paid')busy(el,toggle(id,a))
+  else if(a==='newcl')clientForm()
+  else if(a==='editcl')clientForm(id)
+  else if(a==='savejob')busy(el,saveJob(id))
+  else if(a==='savecl')busy(el,saveClient(id))
+  else if(a==='deljob')two(el,()=>delJob(id))
+  else if(a==='delcl')two(el,()=>delClient(id))
+  else if(a==='close'){if(el.dataset.self||e.target===el)closeM()}
+  else if(a==='copy')copyFrom(el)
+  else if(a==='sendq')window.open(wa('',$('#qmsg').value),'_blank','noopener')
+  else if(a==='chkreset'){P.check={};saveP();render()}
+  else if(a==='login')busy(el,doLogin())
+  else if(a==='logout')sb.auth.signOut()
+  else if(a==='retry')load()
+  else if(a==='acc')acceptForm(id)
+  else if(a==='doacc')busy(el,doAccept(id))
+  else if(a==='rej')two(el,()=>rejectReq(id))
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.a==='chk'){P.check[t.dataset.k]=t.checked;saveP()}
+  else if(t.id==='mon'&&t.value){month=t.value;render()}
+  else if(t.id==='goal'){P.goal=+t.value||0;saveP();render()}
+  else if(t.id==='f_cid'){const c=cl(t.value);if(c&&c.price)$('#f_val').value=c.price}
+});
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('q_')&&e.target.id!=='q_res')calcQuote()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='l_pass')doLogin()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&who)reloadReqs()});
+setInterval(()=>{if(!document.hidden&&who)reloadReqs()},60000);
+</script>
+</body>
+</html>
